@@ -1,0 +1,83 @@
+{
+  "as_of": "2026-11-30",
+  "target_days": 14,
+  "overall": {
+    "total": 115,
+    "completed": 82,
+    "in_progress": 14,
+    "overdue": 19,
+    "avg_completion_days": 14.1,
+    "completion_rate": 71.3
+  },
+  "departments": [
+    {
+      "department": "Engineering",
+      "total": 33,
+      "completed": 27,
+      "in_progress": 3,
+      "overdue": 3,
+      "avg_completion_days": 13.8,
+      "completion_rate": 81.8
+    },
+    {
+      "department": "Finance",
+      "total": 33,
+      "completed": 21,
+      "in_progress": 2,
+      "overdue": 10,
+      "avg_completion_days": 13.5,
+      "completion_rate": 63.6
+    },
+    {
+      "department": "People",
+      "total": 30,
+      "completed": 22,
+      "in_progress": 6,
+      "overdue": 2,
+      "avg_completion_days": 16.0,
+      "completion_rate": 73.3
+    },
+    {
+      "department": "Sales",
+      "total": 19,
+      "completed": 12,
+      "in_progress": 3,
+      "overdue": 4,
+      "avg_completion_days": 12.1,
+      "completion_rate": 63.2
+    }
+  ],
+  "cohorts": [
+    {
+      "cohort": "2026-09",
+      "total": 40,
+      "completed": 33,
+      "in_progress": 0,
+      "overdue": 7,
+      "avg_completion_days": 15.0,
+      "completion_rate": 82.5
+    },
+    {
+      "cohort": "2026-10",
+      "total": 43,
+      "completed": 35,
+      "in_progress": 0,
+      "overdue": 8,
+      "avg_completion_days": 14.4,
+      "completion_rate": 81.4
+    },
+    {
+      "cohort": "2026-11",
+      "total": 32,
+      "completed": 14,
+      "in_progress": 14,
+      "overdue": 4,
+      "avg_completion_days": 10.9,
+      "completion_rate": 43.8
+    }
+  ],
+  "input_quality": {
+    "accepted": 120,
+    "rejected": 0
+  }
+}
