@@ -34,6 +34,23 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(r["overall"], {"total":3,"completed":1,"in_progress":1,"overdue":1,"avg_completion_days":5.0,"completion_rate":33.3})
             self.assertEqual(r["departments"][1]["total"], 1)
 
+    def test_department_breakdown_and_no_completion(self):
+        with sqlite3.connect(":memory:") as conn:
+            build_db(conn, [("1","Data","2026-01-01","2026-01-05"),
+                ("2","Data","2026-01-01",None),("3","People","2026-01-01",None)])
+            report = summarize(conn, date(2026,1,20))
+            groups = {g["department"]: g for g in report["departments"]}
+            self.assertEqual(groups["Data"]["completion_rate"], 50)
+            self.assertEqual(groups["Data"]["avg_completion_days"], 4)
+            self.assertEqual(groups["People"]["completion_rate"], 0)
+            self.assertIsNone(groups["People"]["avg_completion_days"])
+            report["input_quality"] = {"accepted":3,"rejected":0}
+            with tempfile.TemporaryDirectory() as tmp:
+                page = Path(tmp) / "report.html"
+                write_dashboard(report, page)
+                self.assertIn("Avg. days", page.read_text())
+                self.assertIn("50.0%", page.read_text())
+
     def test_empty_population(self):
         with sqlite3.connect(":memory:") as conn:
             build_db(conn, [])

@@ -1,5 +1,9 @@
 # Onboarding Insights
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square) [![CI](https://github.com/nanarii1/onboarding-insights/actions/workflows/tests.yml/badge.svg)](https://github.com/nanarii1/onboarding-insights/actions/workflows/tests.yml)
+
+![Department completion rates from the synthetic report](media/department-kpis.jpg)
+
 An end-to-end data analytics project that turns fictional employee onboarding records into actionable KPIs. Built with Python, SQL and SQLite, it validates CSV data, calculates metrics by department and cohort, and generates a portable HTML dashboard.
 
 > Independent portfolio demonstration with synthetic data. This is not an Oracle or PwC system, and contains no employer data. The initial implementation was prepared with AI assistance as a learning project.
@@ -7,6 +11,11 @@ An end-to-end data analytics project that turns fictional employee onboarding re
 ## Business question
 
 Which departments require attention to improve employee onboarding completion rates and avoid overdue tasks?
+
+
+### Department analysis
+
+The department and start-cohort tables now also display average completion duration; a dash indicates that no employee in the group has completed onboarding. Completion rate uses started employees as its denominator. Tests cover a department with zero completions.
 
 ## Sample results
 
@@ -65,7 +74,7 @@ python data/generate.py
 - Results are grouped by department and monthly start cohort.
 - Invalid dates, missing fields, duplicate employee IDs and completions before start are rejected. Future events do not count at the reporting cutoff.
 
-The five unit tests cover data quality, reporting cutoff, empty populations, invalid targets, repeatable loads and HTML escaping.
+The six unit tests cover data quality, reporting cutoff, empty populations, invalid targets, repeatable loads and HTML escaping.
 
 ## Design decisions and next steps
 

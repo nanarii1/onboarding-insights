@@ -103,8 +103,8 @@ def write_dashboard(report, output: Path):
         rows = []
         for g in groups:
             rate = g["completion_rate"] or 0
-            rows.append(f'<tr><th scope="row">{esc(g[key])}</th><td>{g["total"]}</td><td>{g["completed"]}</td><td>{g["in_progress"]}</td><td>{g["overdue"]}</td><td><div class="bar"><span style="width:{rate}%"></span></div>{pct(g["completion_rate"])}</td></tr>')
-        return f'<section><h2>{heading}</h2><div class="scroll"><table><thead><tr><th scope="col">{heading}</th><th scope="col">Total</th><th scope="col">Completed</th><th scope="col">In progress</th><th scope="col">Overdue</th><th scope="col">Completion rate</th></tr></thead><tbody>{"".join(rows) or "<tr><td colspan=6>No records</td></tr>"}</tbody></table></div></section>'
+            rows.append(f'<tr><th scope="row">{esc(g[key])}</th><td>{g["total"]}</td><td>{g["completed"]}</td><td>{g["in_progress"]}</td><td>{g["overdue"]}</td><td><div class="bar"><span style="width:{rate}%"></span></div>{pct(g["completion_rate"])}</td><td>{number(g["avg_completion_days"])}</td></tr>')
+        return f'<section><h2>{heading}</h2><div class="scroll"><table><thead><tr><th scope="col">{heading}</th><th scope="col">Total</th><th scope="col">Completed</th><th scope="col">In progress</th><th scope="col">Overdue</th><th scope="col">Completion rate</th><th scope="col">Avg. days</th></tr></thead><tbody>{"".join(rows) or "<tr><td colspan=7>No records</td></tr>"}</tbody></table></div></section>'
     cards = [("Employees", o["total"]), ("Completion rate", pct(o["completion_rate"])), ("Overdue", o["overdue"]), ("Avg. days to complete", number(o["avg_completion_days"]))]
     card_markup = "".join(f'<article><p>{esc(label)}</p><strong>{esc(value)}</strong></article>' for label, value in cards)
     output.write_text(f"""<!doctype html>
